@@ -8,6 +8,7 @@ button:focus-visible,input:focus-visible+.track{outline:2px solid var(--blue);ou
 .viewer{position:fixed;inset:0;user-select:none;-webkit-user-select:none}
 .pano{position:absolute;inset:0;overflow:hidden;cursor:grab;touch-action:none;background:#000}
 .pano.dragging{cursor:grabbing}
+.backdrop{position:absolute;inset:-80px;background:#000 center/cover no-repeat;filter:blur(34px) brightness(.5) saturate(1.15);transform:scale(1.05)}
 .layer{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,opacity,filter;pointer-events:none}
 .layer.fade{transition:opacity .55s ease,filter .55s ease}
 

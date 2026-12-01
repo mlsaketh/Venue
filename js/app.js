@@ -14,7 +14,9 @@
   /* ---------- layout & panning ---------- */
   const W = () => pano.clientWidth, H = () => pano.clientHeight;
   function baseScale(iw, ih) {
-    return fit ? Math.min(W() / iw, H() / ih) : Math.max(W() / iw, H() / ih) * 1.12;
+    // Tall photos on wide screens (and vice versa) are shown whole, over a blurred fill, instead of being cropped and enlarged
+    const mismatch = (iw / ih) < (W() / H()) * 0.8 || (iw / ih) > (W() / H()) * 1.9;
+    return (fit || mismatch) ? Math.min(W() / iw, H() / ih) : Math.max(W() / iw, H() / ih) * 1.04;
   }
   function clamp() {
     const dw = st.iw * st.s, dh = st.ih * st.s;
@@ -114,6 +116,7 @@
   }
 
   function showStop() {
+    $("backdrop").style.backgroundImage = `url("${img(cur.id)}")`;
     $("title").textContent = cur.title;
     $("desc").textContent = cur.desc;
     $("count").textContent = `${S.indexOf(cur) + 1} of ${S.length}`;
